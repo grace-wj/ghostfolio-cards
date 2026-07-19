@@ -9,7 +9,13 @@
  * Log in via the security token printed at the end (Sign in -> Security Token).
  */
 const crypto = require('crypto');
-const { AccountType, DataSource, Provider, Role, Type } = require('@prisma/client');
+const {
+  AccountType,
+  DataSource,
+  Provider,
+  Role,
+  Type
+} = require('@prisma/client');
 const { PrismaClient } = require('@prisma/client');
 
 const prisma = new PrismaClient();
@@ -17,8 +23,7 @@ const prisma = new PrismaClient();
 const USER_ID = '00000000-0000-4000-8000-000000000001';
 const ACCOUNT_ID = '00000000-0000-4000-8000-0000000000a1';
 // Fixed raw security token used to sign in as the sample user.
-const RAW_ACCESS_TOKEN =
-  'b3207d3f9e0a4a3e8f7c1d2b5a6e9f0c1234567890abcdef';
+const RAW_ACCESS_TOKEN = 'b3207d3f9e0a4a3e8f7c1d2b5a6e9f0c1234567890abcdef';
 
 // dataSource is MANUAL so prices come only from the MarketData table below.
 const SYMBOLS = [
@@ -97,7 +102,11 @@ const HISTORY_START = Date.UTC(2022, 0, 1);
 function buildMarketData() {
   const rows = [];
   const now = new Date();
-  const end = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate());
+  const end = Date.UTC(
+    now.getUTCFullYear(),
+    now.getUTCMonth(),
+    now.getUTCDate()
+  );
   const span = end - HISTORY_START;
 
   for (const { symbol, startPrice, endPrice } of SYMBOLS) {
@@ -189,7 +198,9 @@ async function main() {
         symbol: s.symbol
       },
       update: { name: s.name },
-      where: { dataSource_symbol: { dataSource: DataSource.MANUAL, symbol: s.symbol } }
+      where: {
+        dataSource_symbol: { dataSource: DataSource.MANUAL, symbol: s.symbol }
+      }
     });
   }
 
@@ -220,7 +231,9 @@ async function main() {
 
   console.log('Sample portfolio seeded.');
   console.log(`User id: ${USER_ID}`);
-  console.log(`Security token (Sign in -> Security Token): ${RAW_ACCESS_TOKEN}`);
+  console.log(
+    `Security token (Sign in -> Security Token): ${RAW_ACCESS_TOKEN}`
+  );
 }
 
 main()
